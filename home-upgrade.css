@@ -1,0 +1,82 @@
+/* 首页 2.1：统一栅格、文字基线与插图安全区 */
+.app-shell{padding-bottom:0}
+.app-shell.nav-visible{padding-bottom:84px}
+.result-screen{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+#homeScreen{padding-bottom:32px;background:#f7f5ee}
+.topbar{height:74px;padding:15px 22px;background:#f7f5ee}
+.brand{gap:11px;font-size:19px;letter-spacing:-.04em}
+.brand-logo{width:40px;height:40px;border-radius:11px;object-fit:cover}
+.icon-button{width:40px;height:40px;padding:7px}
+.icon-button svg{width:26px;height:26px;stroke-width:2}
+.notification-dot{right:7px;top:4px;width:8px;height:8px}
+
+#homeScreen .hero-copy{padding:24px 22px 25px}
+#homeScreen .hero-copy h1{margin:0 0 20px;font-size:57px;line-height:.91;letter-spacing:-.085em}
+#homeScreen .hero-copy h1 span:after{height:15px;left:-3px;right:-8px;bottom:1px;transform:rotate(-1deg)}
+#homeScreen .hero-subtitle{margin:0;color:#696a64;font-size:14px;font-weight:600;line-height:1.75}
+
+.home-actions{padding:0 16px}
+#homeScreen .primary-card{width:100%;margin:0;border-radius:16px}
+#homeScreen .taste-card{display:block;height:220px;min-height:0;padding:0;background:#11120f}
+.match-pill{position:absolute;z-index:3;left:22px;top:21px;padding:5px 8px;border-radius:5px;background:rgba(217,255,67,.12);color:var(--acid);font:600 10px "DM Mono",monospace}
+#homeScreen .taste-card .card-content{position:absolute;z-index:3;left:22px;top:68px;display:block;width:185px}
+#homeScreen .taste-card .card-title{display:block;font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-.06em;white-space:nowrap}
+#homeScreen .taste-card .card-description{display:block;margin-top:10px;color:#aaa99f;font-size:13px;line-height:1.55;opacity:1}
+#homeScreen .taste-card .round-arrow{z-index:3;left:22px;bottom:19px;width:38px;height:38px;font-size:17px}
+#homeScreen .taste-card .glass-visual{right:20px;bottom:-20px;width:105px;height:155px;border-width:2.5px;border-radius:9px 9px 42px 42px;transform:rotate(7deg)}
+#homeScreen .taste-card .glass-visual:after{left:7px;right:7px;bottom:7px;height:78px;border-radius:4px 4px 34px 34px}
+#homeScreen .taste-card .glass-visual i,#homeScreen .taste-card .glass-visual b{width:31px;height:28px;border-width:1.5px}
+#homeScreen .taste-card .glass-visual i{left:13px;bottom:66px}
+#homeScreen .taste-card .glass-visual b{left:57px;bottom:32px}
+
+.home-action-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+#homeScreen .home-action-grid .primary-card,#homeScreen .explore-entry{width:100%;min-width:0;min-height:0;height:166px;margin:0;padding:18px 16px;border-radius:16px}
+#homeScreen .scan-card{display:block;background:#eeece3;color:var(--ink)}
+#homeScreen .scan-card .card-content{position:relative;z-index:3;display:block}
+#homeScreen .scan-card .card-title,#homeScreen .explore-entry b{display:block;font-size:19px;font-weight:900;line-height:1.25;letter-spacing:-.05em;white-space:nowrap}
+#homeScreen .scan-card .card-description,#homeScreen .explore-entry p{display:block;margin:5px 0 0;color:#777870;font-size:11px;font-weight:600;line-height:1.4}
+#homeScreen .scan-card .can-visual{right:20px;bottom:-52px;width:63px;height:112px;border-width:2px;border-radius:10px;background:#edf0d4;font-size:13px;transform:rotate(-7deg)}
+#homeScreen .scan-card .can-visual:before{width:25px;height:7px}
+#homeScreen .scan-card .can-visual small{font-size:8px}
+
+#homeScreen .explore-entry{position:relative;display:block;border:0;overflow:hidden;background:var(--orange);color:var(--ink);text-align:left}
+#homeScreen .explore-entry:after{display:none}
+#homeScreen .explore-entry div{position:relative;z-index:3;display:block}
+#homeScreen .explore-entry p{color:rgba(17,18,15,.58)}
+#homeScreen .explore-entry>i{position:absolute;z-index:3;left:16px;bottom:17px;display:grid;width:36px;height:36px;place-items:center;border:1.5px solid var(--ink);border-radius:50%;background:transparent;color:var(--ink);font-style:normal;font-size:16px}
+#homeScreen .explore-entry>.explore-orbit{position:absolute;right:-35px;bottom:-52px;width:118px;height:118px;margin:0;border:15px solid var(--acid);border-radius:50%}
+
+#homeScreen .shake-entry{position:relative;display:block;width:100%;height:112px;margin:10px 0 0;padding:22px;border:0;border-radius:16px;overflow:hidden;background:#eeece3;color:var(--ink);text-align:left}
+#homeScreen .shake-entry div{position:relative;z-index:2;display:block;width:230px}
+#homeScreen .shake-entry b{display:block;font-size:21px;font-weight:900;line-height:1.2;letter-spacing:-.05em}
+#homeScreen .shake-entry small{display:block;margin-top:7px;color:#787970;font-size:11px;font-weight:600}
+#homeScreen .shake-entry>.shake-can{position:absolute;right:35px;top:21px;display:block;width:44px;height:68px;margin:0;border:2.5px solid var(--ink);border-radius:7px;transform:rotate(8deg)}
+#homeScreen .shake-entry>.shake-can:before,#homeScreen .shake-entry>.shake-can:after{content:"";position:absolute;top:20px;width:2px;height:19px;border:0;background:var(--ink)}
+#homeScreen .shake-entry>.shake-can:before{left:-14px;transform:rotate(-13deg)}
+#homeScreen .shake-entry>.shake-can:after{right:-14px;transform:rotate(13deg)}
+#homeScreen .shake-entry>.shake-can i{position:absolute;left:8px;right:8px;top:-8px;display:block;width:auto;height:9px;margin:0;border:2.5px solid var(--ink);border-radius:4px 4px 0 0;background:#eeece3;color:inherit}
+
+.home-inspiration{padding:30px 16px 12px}
+.inspiration-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:13px;padding:0 2px}
+.inspiration-head small{color:#85867e;font:500 8px "DM Mono",monospace;letter-spacing:.12em}
+.inspiration-head h2{margin:4px 0 0;font-size:23px;line-height:1.2;letter-spacing:-.05em}
+.inspiration-head button{padding:7px 0;border:0;background:transparent;color:#707169;font:600 10px inherit}
+.inspiration-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.inspiration-card{position:relative;height:184px;padding:0;border:0;border-radius:15px;overflow:hidden;color:var(--ink);text-align:left}
+.inspiration-card.berry{background:#efb1c1}.inspiration-card.green{background:#c8d89e}
+.inspiration-card.orange{background:#ffb45d}.inspiration-card.tea{background:#b9d7c2}.inspiration-card.coconut{background:#ead8be}
+.inspiration-art{position:absolute;left:50%;top:18px;width:63px;height:92px;transform:translateX(-50%);border:2px solid var(--ink);border-radius:5px 5px 25px 25px}
+.inspiration-art:after{content:"";position:absolute;left:5px;right:5px;bottom:5px;height:51px;border-radius:3px 3px 20px 20px;background:#a72d58}
+.green .inspiration-art:after{background:#71883c}
+.orange .inspiration-art:after{background:#f25b39}.tea .inspiration-art:after{background:#5b9474}.coconut .inspiration-art:after{background:#d9c49a}
+.inspiration-art i,.inspiration-art b{position:absolute;z-index:2;width:20px;height:18px;border:1.5px solid #fff}
+.inspiration-art i{left:8px;top:34px;transform:rotate(15deg)}.inspiration-art b{right:7px;top:54px;transform:rotate(-12deg)}
+.inspiration-copy{position:absolute;left:14px;right:14px;bottom:13px;display:block}
+.inspiration-copy small,.inspiration-copy strong{display:block}.inspiration-copy small{font-size:9px;opacity:.65}.inspiration-copy strong{margin-top:3px;font-size:17px;letter-spacing:-.04em}.inspiration-copy em{position:absolute;right:0;bottom:1px;font:500 8px "DM Mono",monospace;font-style:normal}
+
+@media(max-width:360px){
+  #homeScreen .hero-copy h1{font-size:51px}
+  #homeScreen .taste-card .card-title{font-size:27px}
+  #homeScreen .scan-card .card-title,#homeScreen .explore-entry b{font-size:17px}
+  #homeScreen .shake-entry div{width:200px}
+}

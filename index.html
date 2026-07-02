@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#11120f" />
+    <title>整点吧｜便利店调酒助手</title>
+    <link rel="icon" type="image/png" href="assets/zhengdianba-logo-cropped.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="community.css" />
+    <link rel="stylesheet" href="experience.css" />
+    <link rel="stylesheet" href="favorites.css" />
+    <link rel="stylesheet" href="explore.css" />
+    <link rel="stylesheet" href="home-upgrade.css" />
+    <link rel="stylesheet" href="polish.css" />
+  </head>
+  <body>
+    <section class="beta-gate" id="betaGate" aria-label="整点吧内测密码">
+      <div class="beta-card">
+        <img src="assets/zhengdianba-logo-cropped.png" alt="整点吧 Logo" />
+        <p>PRIVATE BETA</p>
+        <h1>整点吧<br />内测入口</h1>
+        <small>输入测试密码后进入原型体验。请勿转发给非测试成员。</small>
+        <form id="betaGateForm">
+          <input id="betaPassword" type="password" inputmode="numeric" autocomplete="off" placeholder="输入内测密码" aria-label="输入内测密码" />
+          <button type="submit">进入测试 →</button>
+        </form>
+        <em id="betaGateError" aria-live="polite"></em>
+      </div>
+    </section>
+    <main class="app-shell nav-visible is-locked" id="appShell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="整点吧首页">
+          <img class="brand-logo" src="assets/zhengdianba-logo-cropped.png" alt="整点吧 Logo" />
+          <span>整点吧</span>
+        </a>
+        <button class="icon-button" id="openMessages" aria-label="消息">
+          <span class="notification-dot"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 8.5h18C21 15 18 15 18 8ZM9.8 20h4.4" /></svg>
+        </button>
+      </header>
+
+      <section id="homeScreen" class="screen active">
+        <div class="hero-copy">
+          <h1>今晚<br /><span>整点啥？</span></h1>
+          <p class="hero-subtitle">不用懂酒。选个口味，<br />便利店走一圈，今晚就有了。</p>
+        </div>
+
+        <div class="home-actions">
+          <button class="primary-card taste-card" id="startTaste">
+          <span class="match-pill">30 秒匹配</span>
+          <span class="card-content">
+            <span class="card-title">帮我选一杯</span>
+            <span class="card-description">30 秒测出口味，<br />马上生成酒单</span>
+          </span>
+          <span class="round-arrow">→</span>
+          <span class="glass-visual"><i></i><b></b></span>
+          </button>
+
+          <div class="home-action-grid">
+          <button class="primary-card scan-card" id="openScan">
+          <span class="card-content">
+            <span class="card-title">拍饮料配酒</span>
+            <span class="card-description">拍一下，给你配</span>
+          </span>
+          <span class="can-visual">气泡水<small>0 糖</small></span>
+          </button>
+
+          <button class="explore-entry" id="openExplore">
+            <div><b>去大厅逛逛</b><p>看看大家在喝什么</p></div>
+            <i>→</i><span class="explore-orbit" aria-hidden="true"></span>
+          </button>
+          </div>
+
+          <button class="shake-entry" id="openShake">
+            <div><b>摇一摇，整一杯</b><small>选择困难？交给今晚的手气</small></div>
+            <span class="shake-can" aria-hidden="true"><i></i></span>
+          </button>
+
+        </div>
+
+        <section class="home-inspiration" aria-labelledby="inspirationTitle">
+          <div class="inspiration-head">
+            <div><small>TONIGHT'S PICKS</small><h2 id="inspirationTitle">大家今晚在整</h2></div>
+            <button id="homeExploreMore">去大厅看看 →</button>
+          </div>
+          <div class="inspiration-grid" id="inspirationGrid">
+            <button class="inspiration-card berry" data-home-drink="莓莓乳酸菌">
+              <span class="inspiration-art"><i></i><b></b></span>
+              <span class="inspiration-copy"><small>酸甜 · 乳酸菌</small><strong>莓莓乳酸菌</strong><em>♡ 0</em></span>
+            </button>
+            <button class="inspiration-card green" data-home-drink="国风莫吉托">
+              <span class="inspiration-art"><i></i><b></b></span>
+              <span class="inspiration-copy"><small>清爽 · 国风</small><strong>国风莫吉托</strong><em>♡ 0</em></span>
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <section id="quizScreen" class="screen quiz-screen">
+        <div class="quiz-head">
+          <button class="back-button" data-back>←</button>
+          <div class="progress"><span id="progressBar"></span></div>
+          <span id="progressText">1 / 5</span>
+        </div>
+        <div id="quizContent"></div>
+      </section>
+
+      <section id="resultScreen" class="screen result-screen">
+        <div class="result-head">
+          <button class="back-button" data-back>←</button>
+          <span class="mono-label">你的今晚酒单</span>
+          <button class="share-button" id="shareResult">生成酒单 ↗</button>
+        </div>
+        <div class="match-badge">92% MATCH</div>
+        <h1 id="resultHeadline">今晚，<br />适合<span>软着陆</span></h1>
+        <p class="result-summary" id="resultSummary">奶感、微甜、不冒泡。像把疲惫放进一杯柔软里。</p>
+        <div class="featured-drink photo-featured drink-coconut">
+          <img src="assets/recipes/detail/yeyun-yehang.jpg" alt="椰云夜航新图" decoding="async" />
+          <i class="result-feed-glass"></i>
+          <span class="ingredient-tag tag-one">椰奶</span>
+          <span class="ingredient-tag tag-two">咖啡</span>
+          <span class="ingredient-tag tag-three">威士忌</span>
+        </div>
+        <div class="result-card">
+          <div><small>NO. 01 · 首选</small><h2>椰云夜航</h2><p>顺滑奶香 · 微甜 · 约 9°</p></div>
+          <button id="viewRecipe">看做法</button>
+        </div>
+        <button class="save-recipe-button" id="favoriteResult"><span class="save-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5h10A1.5 1.5 0 0 1 18.5 6v14L12 16.6 5.5 20V6A1.5 1.5 0 0 1 7 4.5Z" /></svg></span><div><b>收藏这杯</b><small>喝过好喝，随时找回来</small></div><i>收藏</i></button>
+        <button class="secondary-result" id="tryAgain">不对胃口？换一组</button>
+      </section>
+
+      <section id="recipeScreen" class="screen recipe-screen">
+        <div class="photo-area">
+          <button class="floating-back" data-back>←</button>
+          <span class="recipe-index" id="recipeIndex">01 / 35</span>
+          <img class="drink-photo" id="recipeImage" src="assets/recipes/detail/yeyun-yehang.jpg" alt="椰云夜航新图" decoding="async" />
+          <div class="photo-caption" id="recipeCaption">COCONUT · COFFEE · WHISKY</div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-title-row"><div><p id="recipeSubtitle">顺滑奶香 · 微甜</p><h1 id="recipeTitle">椰云夜航</h1></div><button class="heart" id="favoriteRecipe" aria-label="收藏当前酒单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10A1.5 1.5 0 0 1 18.5 6v14L12 16.6 5.5 20V6A1.5 1.5 0 0 1 7 4.5Z" /></svg></button></div>
+          <div class="community-proof"><span>🔥 本周热门配方</span><b id="recipeGoodRate">96% 好喝</b><small id="recipeCopies">0 次复刻</small></div>
+          <div class="serving-banner">
+            <div><small>已按人数计算</small><strong id="servingLabel">1 人份</strong></div>
+            <div class="serving-stepper" aria-label="调整人数">
+              <button data-serving-step="-1" aria-label="减少人数">−</button>
+              <span id="servingStepperValue">1</span>
+              <button data-serving-step="1" aria-label="增加人数">＋</button>
+            </div>
+          </div>
+          <div class="stats"><span><small>酒精度</small><b id="recipeDegree">约 9°</b></span><span><small>每人</small><b>1 杯</b></span><span><small>总预算</small><b id="totalBudget">约 ¥52</b></span></div>
+          <div class="section-title-row"><div><h3>照着买，不踩空</h3><p>推荐品牌、规格和可替代选择</p></div><span id="shoppingCount">5 件</span></div>
+          <ul class="shopping-list" id="shoppingList"></ul>
+          <div class="night-plan-tools">
+            <button id="addToNightPlan" type="button">加入今晚酒单</button>
+            <button id="clearNightPlan" type="button">清空</button>
+            <small id="nightPlanStatus">当前只生成这 1 杯</small>
+          </div>
+          <button class="buy-button" id="buyButton"><span>按人数生成清单</span><b id="buyBudget">预计约 ¥52 →</b></button>
+          <section class="measure-section">
+            <div class="measure-title"><div><small>NO JIGGER NEEDED</small><h3>没有量杯，也能倒准</h3></div><span>每杯用量</span></div>
+            <div class="measure-tabs"><button class="active" data-measure="package">照包装倒</button><button data-measure="cup">看杯中高度</button><button data-measure="ml">精准毫升</button></div>
+            <div class="measure-panel active" data-panel="package" id="packageMeasurePanel"></div>
+            <div class="measure-panel" data-panel="cup" id="cupMeasurePanel"></div>
+            <div class="measure-panel" data-panel="ml" id="mlMeasurePanel"></div>
+          </section>
+          <div class="taste-vote">
+            <div><small>做完记得回来</small><h3>你觉得这杯好喝吗？</h3></div>
+            <div class="taste-actions"><button data-taste="good">😋 好喝 <b id="tasteGoodRate">96%</b></button><button data-taste="bad">😵 不合口味 <b id="tasteBadRate">4%</b></button></div>
+          </div>
+          <section class="comment-section">
+            <div class="comment-head"><div><small>DRINK NOTES</small><h3>大家怎么改更好喝？</h3></div><span id="commentCount">0 条</span></div>
+            <form class="comment-form" id="commentForm">
+              <textarea id="commentInput" rows="3" placeholder="推荐品牌、替代材料、毫升比例都可以写，比如：菲诺厚椰乳多一点更顺滑，黑咖啡减到 50ml 苦味更轻。"></textarea>
+              <button type="submit">发布评论</button>
+            </form>
+            <div class="comment-list" id="commentList"></div>
+          </section>
+          <div class="combo-head"><div><small>BRAND MATCH</small><h3>大家都用哪套组合？</h3></div><button id="openRanking">完整排行 →</button></div>
+          <div class="combo-list" id="comboList"></div>
+          <p class="prototype-note">当前评分与票数为原型演示数据；正式上线后由用户实做反馈实时生成。</p>
+        </div>
+      </section>
+
+      <section id="shareScreen" class="screen share-screen">
+        <div class="simple-head"><button class="back-button" data-back>←</button><span>今晚酒单分享图</span></div>
+        <div class="bar-poster"><p>ZHENG DIAN BA · TONIGHT</p><div class="poster-photo"><img src="assets/recipes/detail/yeyun-yehang.jpg" alt="椰云夜航新图" loading="lazy" decoding="async" /></div><span class="poster-no">01</span><h1>椰云<br />夜航</h1><div class="poster-meta"><span>椰乳</span><span>黑咖啡</span><span>威士忌</span></div><div class="poster-footer"><div><small>我的便利店酒单</small><b>一人份 · 约 9°</b></div><div class="fake-qr">整</div></div></div>
+        <div class="share-options"><button id="savePoster">保存高清图</button><button>发给朋友</button></div>
+        <p class="prototype-note">高档酒吧酒单风格 · 正式版将生成真实二维码供朋友复刻</p>
+      </section>
+
+      <section id="archiveScreen" class="screen archive-screen">
+        <div class="simple-head"><button class="back-button" data-back>←</button><span>今夜档案</span></div>
+        <div class="archive-hero"><p class="eyebrow">TONIGHT ARCHIVE</p><h1>今夜档案</h1><p>你的今晚，由你定义。保存为图片，也可以分享给朋友复刻。</p></div>
+        <article class="archive-ticket" id="archiveTicket">
+          <div class="ticket-top"><span>TONIGHT ARCHIVE<br /><b id="archiveNo">NO. 20260625-01</b></span><i>↗</i></div>
+          <small>NAME.</small>
+          <h2 id="archivePersona">便利店浪漫主义</h2>
+          <p id="archivePersonaText">在平凡的日子里，寻找调味生活的方式。</p>
+          <div class="archive-orb" id="archiveOrb"></div>
+          <div class="archive-mood"><small>MOOD OF TONIGHT</small><div id="archiveMoodTags"></div></div>
+          <div class="archive-drinks"><small>DRINKS TONIGHT</small><ol id="archiveDrinkList"></ol></div>
+          <blockquote id="archiveNote">今晚月亮很好，适合抬头，也适合碰杯。</blockquote>
+          <div class="archive-foot"><span>FROM<br />整点吧</span><b id="archiveDate">2026/06/25 23:48</b></div>
+        </article>
+        <div class="archive-actions"><button id="shareArchive">转发分享</button><button id="saveArchiveImage">保存图片</button><button id="collectArchive">收藏留念</button></div>
+      </section>
+
+      <section id="shakeScreen" class="screen shake-screen">
+        <div class="simple-head"><button class="back-button" data-back>←</button><span>摇一摇整一杯</span></div>
+        <div class="shake-copy"><p class="eyebrow">LUCKY DRINK</p><h1>今晚的酒，<br />交给手气。</h1><p>点击酒杯，随机掉落一杯便利店酒。</p></div>
+        <button class="shake-glass" id="shakeButton"><span></span><b>摇一下</b></button>
+        <div class="shake-result" id="shakeResult"><small>今晚掉落</small><h2>国风莫吉托</h2><p>黄盖汾 × 青柠 × 薄荷</p><button id="acceptRandom">就喝这杯 →</button></div>
+      </section>
+
+      <section id="exploreScreen" class="screen explore-screen">
+        <div class="explore-head">
+          <button class="explore-back" data-back aria-label="返回">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5M9.5 12H20" /></svg>
+          </button>
+          <div><p class="eyebrow">EXPLORE HALL</p><h1>探索大厅</h1></div>
+          <button id="exploreRanking">酒饮榜 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17.5h14M7 17.5l1.2-8 4 4.1 3.7-6.1 2.1 10M8 20h8" /></svg></button>
+        </div>
+        <label class="explore-search"><span>⌕</span><input id="exploreSearch" type="search" placeholder="搜原料：伏特加、椰乳、苏打水…" /><button id="clearExploreSearch" type="button" aria-label="清空搜索">×</button></label>
+        <div class="explore-sticky"><div class="explore-mode"><button class="active" data-explore-filter="all">为你推荐</button><button data-explore-filter="清爽">清爽</button><button data-explore-filter="果味">果味</button><button data-explore-filter="奶感">奶感</button><button data-explore-filter="茶感">茶感</button><button data-explore-filter="烈感">烈感</button></div></div>
+        <div class="explore-feed" id="exploreFeed"></div>
+        <div class="feed-end"><span>整</span><p>今天先逛到这里<br />收藏几杯，晚上慢慢整</p></div>
+      </section>
+
+      <section id="catalogRecipeScreen" class="screen catalog-recipe-screen">
+        <div class="catalog-recipe-hero">
+          <button class="floating-back" data-back>←</button>
+          <img id="catalogRecipeImage" src="assets/recipes/detail/yeyun-yehang.jpg" alt="酒品详情图" decoding="async" />
+        </div>
+        <div class="catalog-recipe-body">
+          <p class="eyebrow" id="catalogRecipeBase">CONVENIENCE COCKTAIL</p>
+          <h1 id="catalogRecipeTitle">椰云夜航</h1>
+          <p id="catalogRecipeMeta">奶感 · 微甜 · 约 9°</p>
+          <div class="quick-formula">
+            <small>照着倒</small>
+            <p id="catalogRecipeFormula">威士忌30ml＋厚椰乳80ml＋黑咖啡60ml＋冰块</p>
+          </div>
+          <div class="quick-shopping">
+            <h2>便利店采购关键词</h2>
+            <div id="catalogRecipeIngredients"></div>
+          </div>
+          <button class="save-recipe-button compact-save" id="favoriteCatalogRecipe"><span class="save-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5h10A1.5 1.5 0 0 1 18.5 6v14L12 16.6 5.5 20V6A1.5 1.5 0 0 1 7 4.5Z" /></svg></span><div><b>收藏这杯</b><small>喝过好喝，随时找回来</small></div><i>收藏</i></button>
+        </div>
+      </section>
+
+      <section id="rankingScreen" class="screen ranking-screen">
+        <div class="simple-head"><button class="back-button" data-back>←</button><span>大家都说好喝</span></div>
+        <div class="ranking-intro"><p class="eyebrow">COMMUNITY RANKING</p><h1>便利店<br />酒饮榜</h1><p>只统计真实做过后的评价。不是谁声音大，是谁真的好喝。</p></div>
+        <div class="ranking-tabs"><button class="active">本周热门</button><button>低度微醺</button><button>奶感顺滑</button></div>
+        <div class="podium-card first-place"><span class="rank-no">01</span><div class="rank-glass coffee-glass"></div><div><small>0 人做过</small><h2>椰云夜航</h2><p>杰克丹尼 × 菲诺 × UCC</p><strong>★ 0.0</strong></div><button class="rank-like">♡ 0</button></div>
+        <div class="podium-card"><span class="rank-no">02</span><div class="rank-glass green-glass"></div><div><small>0 人做过</small><h2>国风莫吉托</h2><p>黄盖汾 × 青柠 × 薄荷</p><strong>★ 0.0</strong></div><button class="rank-like">♡ 0</button></div>
+        <div class="podium-card"><span class="rank-no">03</span><div class="rank-glass pink-glass"></div><div><small>0 人做过</small><h2>莓莓乳酸菌</h2><p>伏特加 × 莓桃汁 × 养乐多</p><strong>★ 0.0</strong></div><button class="rank-like">♡ 0</button></div>
+        <p class="prototype-note ranking-note">排行榜为功能原型演示，正式数据将在用户反馈体系上线后生成。</p>
+      </section>
+
+      <section id="partyScreen" class="screen simple-screen">
+        <div class="simple-head"><button class="back-button" data-back>←</button><span>一起整</span></div>
+        <p class="eyebrow">PARTY MODE</p><h1>几个人，<br />一起整？</h1>
+        <p>叫朋友各自选口味，系统取大家的交集，自动算出够喝的采购量。</p>
+        <div class="party-count"><button data-party-step="-1">−</button><strong id="partyCount">4</strong><span>人喝</span><button data-party-step="1">＋</button></div>
+        <div class="party-progress"><div class="party-progress-head"><b id="partyProgressText">已有 3 / 4 人完成口味</b><span id="partyProgressPercent">75%</span></div><div class="party-bar"><i id="partyProgressBar"></i></div><div class="party-members" id="partyMembers"></div></div>
+        <div class="party-match"><small>当前共同口味 · 可点选调整</small><div id="partyTasteChips"><button class="active" data-party-tag="微甜">微甜</button><button class="active" data-party-tag="低气泡">低气泡</button><button class="active" data-party-tag="酒感轻">酒感轻</button><button data-party-tag="奶感">奶感</button><button data-party-tag="果味">果味</button><button data-party-tag="茶感">茶感</button></div></div>
+        <div class="invite-card"><span>你的酒局码</span><strong>ZDB 208</strong><button id="copyInvite">复制邀请链接</button></div>
+        <button class="buy-button" id="partyGenerate"><span>生成今晚共同酒单</span><b>4 人份 →</b></button>
+      </section>
+
+      <section id="profileScreen" class="screen favorites-screen">
+        <div class="favorites-head"><img src="assets/zhengdianba-logo-cropped.png" alt="整点吧 Logo" /><div><p class="eyebrow">MY GOOD DRINKS</p><h1>喝过好喝</h1></div><span id="favoriteCount">0 杯</span></div>
+        <label class="favorite-search"><span>⌕</span><input id="favoriteSearch" type="search" placeholder="搜酒名、口味或原料" /><button id="clearSearch" aria-label="清空搜索">×</button></label>
+        <div class="favorite-filters"><button class="active" data-favorite-filter="all">全部</button><button data-favorite-filter="奶感">奶感</button><button data-favorite-filter="清爽">清爽</button><button data-favorite-filter="果味">果味</button></div>
+        <div class="favorite-list" id="favoriteList"></div>
+        <div class="favorite-empty" id="favoriteEmpty"><span>♡</span><h2>还没有收藏</h2><p>喝到喜欢的酒，点一下收藏<br />它就会一直在这里。</p><button data-screen-link="homeScreen">去选一杯 →</button></div>
+      </section>
+
+      <section id="messageScreen" class="screen message-screen">
+        <div class="simple-head"><button class="back-button" data-back>←</button><span>消息</span></div>
+        <div class="message-intro"><p class="eyebrow">NOTIFICATION CENTER</p><h1>今晚动态</h1><p>这里会收你收藏酒单的评论、排行榜变化和一起整邀请。</p></div>
+        <div class="message-list">
+          <article><span>新评论</span><h2>有人推荐了新的品牌组合</h2><p>“厚椰乳多一点，黑咖啡减到 50ml 会更顺。”</p><button data-screen-link="profileScreen">去收藏里看</button></article>
+          <article><span>热度变化</span><h2>你收藏的酒单进入热门</h2><p>收藏/点赞会影响首页“大家今晚在整”的排序。</p><button data-screen-link="exploreScreen">去大厅看看</button></article>
+          <article><span>一起整</span><h2>酒局码 ZDB 208 等待加入</h2><p>朋友选完口味后，可以一起生成够喝的采购清单。</p><button data-screen-link="partyScreen">继续一起整</button></article>
+        </div>
+      </section>
+
+      <div id="toast" class="toast">已生成采购清单</div>
+
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-screen="homeScreen"><span>⌂</span>首页</button>
+        <button class="nav-item" data-screen="partyScreen"><span>✦</span>一起整</button>
+        <button class="nav-item" data-screen="exploreScreen"><span>◫</span>探索</button>
+        <button class="nav-item" data-screen="profileScreen"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5h10A1.5 1.5 0 0 1 18.5 6v14L12 16.6 5.5 20V6A1.5 1.5 0 0 1 7 4.5Z" /></svg></span>收藏</button>
+      </nav>
+    </main>
+    <div class="desktop-note"><b>整点吧</b><span>便利店调酒助手 · 交互概念版</span></div>
+    <script src="app.js"></script>
+  </body>
+</html>

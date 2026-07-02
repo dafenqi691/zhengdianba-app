@@ -1,0 +1,457 @@
+/* 最后一层交互与视觉打磨：收藏图标、消息中心、今夜档案 */
+.save-icon,
+.nav-icon {
+  display: grid !important;
+  place-items: center;
+}
+
+.save-icon svg,
+.heart svg,
+.nav-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.heart {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+
+.heart.saved,
+.save-recipe-button.saved .save-icon {
+  color: var(--acid);
+}
+
+.save-recipe-button.saved {
+  border-color: var(--acid) !important;
+}
+
+.nav-item .nav-icon {
+  height: 22px;
+  margin-bottom: 2px;
+}
+
+.nav-item .nav-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.message-screen {
+  min-height: 100vh;
+  padding: 0 20px 100px;
+  background: #f4f1e8;
+  color: var(--ink);
+}
+
+.message-intro {
+  padding: 26px 4px 18px;
+}
+
+.message-intro h1 {
+  margin: 8px 0 12px;
+  font-size: 46px;
+  line-height: 0.95;
+  letter-spacing: -0.07em;
+}
+
+.message-intro p:last-child {
+  max-width: 300px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.message-list {
+  display: grid;
+  gap: 10px;
+}
+
+.message-list article {
+  padding: 17px 15px;
+  border: 1px solid var(--line);
+  background: #fffaf0;
+}
+
+.message-list span {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 7px;
+  background: var(--acid);
+  font: 9px "DM Mono", monospace;
+}
+
+.message-list h2 {
+  margin: 0 0 7px;
+  font-size: 18px;
+  letter-spacing: -0.04em;
+}
+
+.message-list p {
+  margin: 0 0 13px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.message-list button {
+  border: 1px solid var(--ink);
+  background: transparent;
+  padding: 8px 11px;
+  font: 700 10px inherit;
+}
+
+.archive-screen {
+  min-height: 100vh;
+  padding: 0 20px 100px;
+  background: #f4f1e8;
+  color: var(--ink);
+}
+
+.archive-hero {
+  padding: 20px 2px 16px;
+}
+
+.archive-hero h1 {
+  margin: 8px 0 8px;
+  font-size: 48px;
+  line-height: 0.95;
+  letter-spacing: -0.07em;
+}
+
+.archive-hero p:last-child {
+  max-width: 315px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.archive-ticket {
+  position: relative;
+  margin-top: 8px;
+  padding: 21px 18px 18px;
+  overflow: hidden;
+  border: 1px solid rgba(17, 18, 15, 0.18);
+  background: #fffdf5;
+  box-shadow: 0 18px 38px rgba(17, 18, 15, 0.1);
+}
+
+.archive-ticket::before,
+.archive-ticket::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, transparent 0 12px, rgba(17, 18, 15, 0.16) 12px 14px);
+}
+
+.archive-ticket::before {
+  top: 0;
+}
+
+.archive-ticket::after {
+  bottom: 0;
+}
+
+.ticket-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: 0.08em;
+}
+
+.ticket-top i {
+  font-style: normal;
+  font-size: 18px;
+}
+
+.archive-ticket > small,
+.archive-mood small,
+.archive-drinks small {
+  display: block;
+  color: #77786f;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: 0.1em;
+}
+
+.archive-ticket h2 {
+  margin: 8px 0;
+  font-size: 27px;
+  letter-spacing: -0.05em;
+}
+
+.archive-ticket p {
+  max-width: 230px;
+  margin: 0;
+  color: #606158;
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.archive-orb {
+  width: 125px;
+  height: 125px;
+  margin: 24px auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--archive-color, #a98cff) 0 10%, rgba(255, 255, 255, 0.84) 11%, var(--archive-color, #a98cff) 18%, transparent 55%);
+  filter: blur(7px);
+  opacity: 0.95;
+}
+
+.archive-mood div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.archive-mood span {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size: 10px;
+}
+
+.archive-drinks {
+  margin-top: 18px;
+}
+
+.archive-drinks ol {
+  padding: 0;
+  margin: 8px 0 0;
+  list-style: none;
+}
+
+.archive-drinks li {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  font-size: 12px;
+}
+
+.archive-drinks b {
+  color: var(--orange);
+  font: 10px "DM Mono", monospace;
+}
+
+.archive-drinks em {
+  font-style: normal;
+  font-weight: 800;
+}
+
+.archive-ticket blockquote {
+  margin: 18px 0 0;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.archive-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  color: #606158;
+  font: 8px "DM Mono", monospace;
+}
+
+.archive-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.archive-actions button {
+  height: 44px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  font: 700 10px inherit;
+}
+
+.archive-actions button:nth-child(2) {
+  background: var(--ink);
+  color: var(--acid);
+}
+
+/* 探索大厅顶部返回键：从“漂浮圆点”改成更稳的圆角工具按钮 */
+.explore-head {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  gap: 12px !important;
+  padding: 28px 4px 14px 56px !important;
+  align-items: end !important;
+}
+
+.explore-back {
+  position: absolute;
+  left: 4px;
+  top: 34px;
+  width: 40px !important;
+  height: 40px !important;
+  border: 1px solid rgba(17, 18, 15, 0.12) !important;
+  border-radius: 16px !important;
+  background: #fffdf6 !important;
+  color: var(--ink);
+  box-shadow: 0 10px 24px rgba(17, 18, 15, 0.08);
+}
+
+.explore-back svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.explore-head > div {
+  min-width: 0;
+}
+
+.explore-head h1 {
+  white-space: nowrap;
+}
+
+.night-plan-tools {
+  display: grid;
+  grid-template-columns: 1fr 64px;
+  gap: 8px;
+  margin: 14px 0 10px;
+}
+
+.night-plan-tools button {
+  height: 42px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: 800 12px inherit;
+}
+
+.night-plan-tools button:first-child {
+  background: var(--ink);
+  color: var(--acid);
+}
+
+.night-plan-tools small {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.app-shell.is-locked {
+  display: none;
+}
+
+.beta-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 72% 18%, rgba(208, 255, 41, 0.38), transparent 30%),
+    radial-gradient(circle at 16% 82%, rgba(255, 104, 69, 0.22), transparent 26%),
+    #11120f;
+  color: #fffaf0;
+}
+
+.beta-gate.unlocked {
+  display: none;
+}
+
+.beta-card {
+  width: min(100%, 360px);
+  padding: 28px 24px 24px;
+  border: 1px solid rgba(255, 250, 240, 0.16);
+  border-radius: 28px;
+  background: rgba(17, 18, 15, 0.82);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(18px);
+}
+
+.beta-card img {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+}
+
+.beta-card p {
+  margin: 22px 0 8px;
+  color: var(--acid);
+  font: 10px "DM Mono", monospace;
+  letter-spacing: 0.16em;
+}
+
+.beta-card h1 {
+  margin: 0 0 12px;
+  font-size: 48px;
+  line-height: 0.94;
+  letter-spacing: -0.08em;
+}
+
+.beta-card small {
+  display: block;
+  max-width: 270px;
+  color: rgba(255, 250, 240, 0.68);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.beta-card form {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.beta-card input,
+.beta-card button {
+  height: 50px;
+  border-radius: 0;
+  font: 800 14px inherit;
+}
+
+.beta-card input {
+  border: 1px solid rgba(255, 250, 240, 0.24);
+  background: rgba(255, 250, 240, 0.06);
+  color: #fffaf0;
+  padding: 0 14px;
+  outline: none;
+}
+
+.beta-card input:focus {
+  border-color: var(--acid);
+}
+
+.beta-card button {
+  border: 0;
+  background: var(--acid);
+  color: #11120f;
+}
+
+.beta-card em {
+  display: block;
+  min-height: 18px;
+  margin-top: 10px;
+  color: #ff6845;
+  font-style: normal;
+  font-size: 12px;
+}

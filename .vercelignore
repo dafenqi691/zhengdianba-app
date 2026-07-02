@@ -1,0 +1,11 @@
+.git
+.DS_Store
+image_review
+docs
+README.md
+ASSET_SOURCES.md
+UNMATCHED_RECIPES.md
+*.zip
+*.psd
+*.ai
+*.sketch
