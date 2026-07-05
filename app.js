@@ -15,6 +15,7 @@ let partySize = 4;
 let favoriteFilter = 'all';
 let exploreQuery = '';
 let tonightPlan = [];
+let useTonightPlan = false;
 let favorites = loadFavorites();
 let commentsByDrink = loadComments();
 let likedComments = loadLikedComments();
@@ -373,7 +374,7 @@ function updateRecipeQuantities(drink = currentDrink()){
 }
 
 function tonightPlanItems(fallbackDrink = currentDrink()){
-  if (!tonightPlan.length) return [{ drink:fallbackDrink, count:servingCount }];
+  if (!useTonightPlan || !tonightPlan.length) return [{ drink:fallbackDrink, count:servingCount }];
   return tonightPlan
     .map(item => ({ drink:drinkCatalog[item.name], count:item.count }))
     .filter(item => item.drink && item.count > 0);
@@ -382,8 +383,8 @@ function tonightPlanItems(fallbackDrink = currentDrink()){
 function renderNightPlanStatus(fallbackDrink = currentDrink()){
   const status = document.querySelector('#nightPlanStatus');
   if (!status) return;
-  if (!tonightPlan.length) {
-    status.textContent = `未单独加入酒单，生成时会按「${fallbackDrink.name}」× ${servingCount} 杯`;
+  if (!useTonightPlan || !tonightPlan.length) {
+    status.textContent = `当前会生成「${fallbackDrink.name}」× ${servingCount} 杯。想喝多款，就先加入今晚酒单。`;
     return;
   }
   const totalCups = tonightPlan.reduce((sum,item) => sum + item.count, 0);
@@ -391,15 +392,17 @@ function renderNightPlanStatus(fallbackDrink = currentDrink()){
 }
 
 function addToTonightPlan(drink = currentDrink()){
+  useTonightPlan = true;
   const item = tonightPlan.find(entry => entry.name === drink.name);
-  if (item) item.count += 1;
-  else tonightPlan.push({ name:drink.name, count:1 });
+  if (item) item.count += servingCount;
+  else tonightPlan.push({ name:drink.name, count:servingCount });
   renderNightPlanStatus(drink);
-  showToast(`已加入「${drink.name}」1 杯`);
+  showToast(`已加入「${drink.name}」${servingCount} 杯`);
 }
 
 function clearTonightPlan(){
   tonightPlan = [];
+  useTonightPlan = false;
   renderNightPlanStatus(currentDrink());
   showToast('今晚酒单已清空');
 }
@@ -810,6 +813,7 @@ document.querySelector('#viewRecipe').addEventListener('click', () => {
 document.querySelector('#tryAgain').addEventListener('click', () => { quizIndex=0; renderQuiz(); showScreen('quizScreen'); });
 document.querySelector('#buyButton').addEventListener('click', () => renderArchive(currentDrink()));
 document.querySelector('#addToNightPlan')?.addEventListener('click', () => addToTonightPlan(currentDrink()));
+document.querySelector('#continuePickDrink')?.addEventListener('click', () => showScreen('exploreScreen'));
 document.querySelector('#clearNightPlan')?.addEventListener('click', clearTonightPlan);
 document.querySelector('#shareResult').addEventListener('click', () => showScreen('shareScreen'));
 document.querySelector('#openRanking').addEventListener('click', () => showScreen('rankingScreen'));
